@@ -123,6 +123,10 @@ struct ContentView: View {
     
     var body: some View {
         ZStack {
+            // --- STRICT BLACK BACKGROUND ---
+            Color.black
+                .ignoresSafeArea()
+            
             // --- THE VISUALIZER CANVAS ---
             TimelineView(.animation) { timeline in
                 Canvas { context, size in
@@ -160,7 +164,7 @@ struct ContentView: View {
                     VStack(alignment: .trailing, spacing: 12) {
                         Text(isRainbowMode ? "PALETTE: RAINBOW MODE" : "PALETTE: \(PremiumPalettes[currentPaletteIndex].name.uppercased())")
                             .font(.system(size: 12, weight: .bold, design: .monospaced))
-                            .foregroundColor(.white.opacity(0.8)) // Matched color opacity perfectly
+                            .foregroundColor(.white.opacity(0.8))
                         
                         HStack(spacing: 16) {
                             // Previous Palette
@@ -420,15 +424,13 @@ struct ContentView: View {
         // ==========================================
         // --- C.5 LAYER 1.5: CENTER SQUARES ---
         // ==========================================
-        let numCenterSquares = 5 // Dedicated group of squares close to the middle
+        let numCenterSquares = 5
         for i in 0..<numCenterSquares {
-            let seed = CGFloat(i + 500) // Offset seed so they look unique
+            let seed = CGFloat(i + 500)
             
-            // Only gate these slightly so they are almost always visible
             if (bass + 0.05) * 4.0 < abs(sin(seed * 77.77)) { continue }
             
             let speed = 0.5 + (sin(seed) * 0.6)
-            // Much smaller distance math to keep them strictly near the center
             let distance = (15.0 + abs(cos(seed * 2.5)) * 60.0) + (mids * 120.0)
             
             let angle = (seed * 2.2) + (timeF * speed)
